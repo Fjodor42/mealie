@@ -5,8 +5,17 @@ export function useDownloader() {
   /** Fetches `url` and saves it as `filename`. Resolves to false, after showing an error, if the request fails. */
   async function download(url: string, filename: string): Promise<boolean> {
     let blob: Blob;
+
+    const { locale } = useGlobalI18n();
+    const options = {
+      headers: {
+        "Accept-Language": locale.value,
+      },
+      responseType: "blob",
+    };
+
     try {
-      blob = await $fetch<Blob>(url, { responseType: "blob" });
+      blob = await $fetch<Blob>(url, options);
     }
     catch (error) {
       console.error("Download failed", error);
